@@ -8,6 +8,6 @@ test('standard user can log in', async ({ page }) => {
     await page.getByPlaceholder('Password').fill('secret_sauce');
 
     await page.getByRole('button', { name: 'Login' }).click();
-    
+
     await expect(page).toHaveURL(/inventory/);
 });
