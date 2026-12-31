@@ -1,19 +1,22 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { ProductsPage } from '../pages/ProductsPage';
+
 
 test('user can add the Backpack to the cart', async ({ page }) => {
-    await page.goto('https://www.saucedemo.com/');
+    const loginPage = new LoginPage(page);
 
-    await page.getByPlaceholder('Username').fill('standard_user');
+    await loginPage.open();
 
-    await page.getByPlaceholder('Password').fill('secret_sauce');
+    await loginPage.login('standard_user', 'secret_sauce');
 
-    await page.getByRole('button', { name: 'Login' }).click();
+    const productsPage = new ProductsPage(page);
 
-    const backpack = page.getByTestId('inventory-item').filter({ hasText: 'Sauce Labs Backpack' });
+    await productsPage.addToCart('Sauce Labs Backpack');
 
-    await backpack.getByRole('button', { name: 'Add to cart' }).click();
 
-    await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
+
+    await expect(productsPage.cartBadge).toHaveText('1');
 });
 /*
 TEST 5
@@ -24,22 +27,22 @@ TEST 5
 5. check if its really deletd
 */
 test('user deletes a product', async ({ page }) => {
-    await page.goto('https://www.saucedemo.com/');
+    const loginPage = new LoginPage(page);
 
-    await page.getByPlaceholder('Username').fill('standard_user');
+    await loginPage.open();
 
-    await page.getByPlaceholder('Password').fill('secret_sauce');
+    await loginPage.login('standard_user', 'secret_sauce');
 
-    await page.getByRole('button', { name: 'Login' }).click();
+    const productsPage = new ProductsPage(page);
 
-    const backpack = page.getByTestId('inventory-item').filter({ hasText: 'Sauce Labs Backpack' });
+    await productsPage.addToCart('Sauce Labs Backpack');
 
-    await backpack.getByRole('button', { name: 'Add to cart' }).click();
 
-    await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
 
-    await page.getByTestId('remove-sauce-labs-backpack').click();
+    await expect(productsPage.cartBadge).toHaveText('1');
 
-    await expect(page.getByTestId('shopping-cart-badge')).toHaveCount(0);
+    await productsPage.removeFromCart('Sauce Labs Backpack');
+
+    await expect(productsPage.cartBadge).toHaveCount(0);
 });
 

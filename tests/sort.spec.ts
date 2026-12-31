@@ -1,20 +1,21 @@
 import { test, expect } from '@playwright/test';
-
+import { LoginPage } from '../pages/LoginPage';
+import { ProductsPage } from '../pages/ProductsPage';
 /* TEST 6
 1. Log in
 2. Choose "Price (low to high)" in the sort dropdown
 Expected: the first product has the lowest price
 */
 test('Sort Products', async ({ page }) => {
-    await page.goto('https://www.saucedemo.com/');
+    const loginPage = new LoginPage(page);
 
-    await page.getByPlaceholder('Username').fill('standard_user');
+    await loginPage.open();
 
-    await page.getByPlaceholder('Password').fill('secret_sauce');
+    await loginPage.login('standard_user', 'secret_sauce');
+    const productsPage = new ProductsPage(page);
 
-    await page.getByRole('button', { name: 'Login' }).click();
 
-    await page.getByTestId('product-sort-container').selectOption('Price (low to high)');
+    await productsPage.sort('Price (low to high)');
 
-    await expect(page.getByTestId('inventory-item-price').first()).toHaveText('$7.99');
+    await expect(productsPage.itemPrices.first()).toHaveText('$7.99');
 });
