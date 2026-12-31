@@ -11,7 +11,7 @@ test('standard user can log in', async ({ page }) => {
 
     await expect(page).toHaveURL(/inventory/);
 });
-
+// both tests 2 and 3 are somewahat similar to 1 just little changes as wanted
 test('locked user cant log in', async ({ page }) => {
     await page.goto('https://www.saucedemo.com/');
 
