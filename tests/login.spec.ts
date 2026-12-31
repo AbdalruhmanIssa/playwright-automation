@@ -2,13 +2,11 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 
 test('standard user can log in', async ({ page }) => {
-    await page.goto('/');
+    const loginPage = new LoginPage(page);
 
-    await page.getByPlaceholder('Username').fill('standard_user');
+    await loginPage.open();
 
-    await page.getByPlaceholder('Password').fill('secret_sauce');
-
-    await page.getByRole('button', { name: 'Login' }).click();
+    await loginPage.login('standard_user', 'secret_sauce'); 
 
     await expect(page).toHaveURL(/inventory/);
 });
@@ -20,18 +18,17 @@ test('locked user cant log in', async ({ page }) => {
 
     await loginPage.login('locked_out_user', 'secret_sauce'); 
 
-    await expect(loginPage.errorMessage).toContainText('locked out')
+    await expect(loginPage.errorMessage).toContainText('locked out');
 
 });
 
 test('empty username cant log in', async ({ page }) => {
-    await page.goto('https://www.saucedemo.com/');
+    const loginPage = new LoginPage(page);
 
-    await page.getByPlaceholder('Username').fill('');
+    await loginPage.open();
 
-    await page.getByPlaceholder('Password').fill('secret_sauce');
+    await loginPage.login('', 'secret_sauce'); 
 
-    await page.getByRole('button', { name: 'Login' }).click();
+    await expect(loginPage.errorMessage).toContainText('Username is required');
 
-    await expect(page.getByTestId('error')).toContainText('Username is required');
 });
