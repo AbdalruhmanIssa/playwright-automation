@@ -45,7 +45,7 @@ test('checkout with no first name', async ({ page }) => {
 
     await page.getByTestId('shopping-cart-link').click();
 
-    await page.getByTestId('checkout').click();
+    await page.getByRole('button', { name: 'Checkout' }).click();
 
     await page.getByPlaceholder('First Name').fill('');
 
